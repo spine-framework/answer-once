@@ -35,7 +35,8 @@
       "072",
       "073",
       "074",
-      "075"
+      "075",
+      "076"
     ],
     "custom_tests": [
       "custom/tests/answer-once-export.test.ts",

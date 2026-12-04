@@ -2,15 +2,15 @@
   "format_version": 1,
   "app_slug": "answer-once",
   "app_name": "Answer Once",
-  "exported_at": "2026-12-04T08:18:06.979Z",
+  "exported_at": "2026-12-04T09:42:06.061Z",
   "source_root": "/Users/thistle/CascadeProjects/spine-ia",
-  "source_tree_digest": "sha256:7e30b1ecbf1c798f56b04874d379bd465e4c42a78aee687b756149c1ac6d7688",
+  "source_tree_digest": "sha256:72772b6c6eea000dd68586e6434f39a5d9348cf4e2122146b73e8284e53bdbe6",
   "source": {
-    "head": "6e99d5ad070a7666633d44e6417621bea15c3556",
+    "head": "7fa8c21a248c6df696f779bcce4067d32f6408ba",
     "dirty": true,
-    "dirty_file_count": 5,
-    "status_digest": "sha256:8c0bc517a657d2deffd81f3000e00dc5fd41c922352dbb739529d9fa298bc9c9",
-    "exported_files_digest": "sha256:6256faa16a459f90af344ca4d4921c0b1b29637dc6eb9eece4f488c486f164b6"
+    "dirty_file_count": 2,
+    "status_digest": "sha256:4ba74783123b8951fa726346ea9a0d207cdbf5982a1c249cdd9cc105f62040dd",
+    "exported_files_digest": "sha256:fe76686d5f318b5c3de4da0fab7bd603a6cd51d8fa61588b492b8770fd6e4984"
   },
   "scheduled_functions": [
     {
@@ -20,7 +20,7 @@
   ],
   "node": "v22.23.2",
   "npm_baseline": ">=10.0.0",
-  "file_count": 838,
+  "file_count": 839,
   "files": {
     ".env.example": "sha256:8dc3392a246e90dbed23c4a2dae5c847ea71492d7502582a72f1ea21c9a03796",
     ".framework/README.md": "sha256:fb3fe5895ae9d63fbcc364bd21061be5ae8cdf71f0bb1adc4bd15e7f8e69926e",
@@ -109,7 +109,7 @@
     ".framework/functions/attachments.ts": "sha256:5a82cbe1a6952f638a61818bb9c6466ddd8e20ecbcdef90f61dc2564fc076e97",
     ".framework/functions/auth.ts": "sha256:52b325166f486d84e83545779e2875e08c1505c2019d70b1f9e6339091dca1ac",
     ".framework/functions/debug-auth.ts": "sha256:1d9c2d0dc240d2e03007deb63a70db47713b2cdabdaa7177e0617e116aced470",
-    ".framework/functions/deliveries.ts": "sha256:908e4450f16c73758936f5a7174ffe652bb6c1902c5e4c389c0a50656faacc40",
+    ".framework/functions/deliveries.ts": "sha256:78a64080f6d6c0fd39033d802985e673490b8ed2fb08b4c12aaeb09adc93422c",
     ".framework/functions/embeddings.ts": "sha256:8f4827466258ff2bb63c6a87324aa675042d68b5e23f9a9756301c59a39c8dbb",
     ".framework/functions/eval-harness.ts": "sha256:c945781dccab172424515ed09c5190754e90eccbebd9f84614b1bac152eac1f5",
     ".framework/functions/integration-outbound.ts": "sha256:2cc6591cc764ebd38c80c278632532eb2804b6506fb17b9324be5537b1a3a0d3",
@@ -120,7 +120,7 @@
     ".framework/functions/kb.ts": "sha256:e31be161b6cf89ba2659b9a2e124ea8def00efe292e4d00c72c5360e296ee18d",
     ".framework/functions/logs.ts": "sha256:d71774206dbffe2eb90b52f4a43bc4b9af7a5636331066a101287b766fa629fc",
     ".framework/functions/observability.ts": "sha256:49eb0b2766e7be27a7c580aa5bd734ebf1d26d5e80bcc854d22faf6b290a96a8",
-    ".framework/functions/pipeline-executions.ts": "sha256:9448044827ad9183976dc0cb177d9fee43d6de0b2bd9114eb63675dd9cd1c7be",
+    ".framework/functions/pipeline-executions.ts": "sha256:1734554dbbe22abbf77920ce5174b465743b02a93cf3d96686b3b520d64166f3",
     ".framework/functions/pipeline-runner-background.ts": "sha256:2a91e952aaeca3514b02cc16ed464d62482807bf0c394075a63435448d4f62ba",
     ".framework/functions/pipelines.ts": "sha256:4068abc05935da404ade7fb207efeff855f4e5a645a284984f368b460e56c6af",
     ".framework/functions/prompt-configs.ts": "sha256:6ee3086fd5ca6775a6930213c0dd42c99e393d63ee46a7164875e30145c87b50",
@@ -525,7 +525,7 @@
     ".framework/src/pages/admin/ObservabilityDashboard.tsx": "sha256:7b295b9302055c52e83990ab100651c2fcb22910455cef3a6b5a305264ddd40c",
     ".framework/src/pages/admin/PipelineDetailPage.tsx": "sha256:b743330de45a2bff85105da39c5fecf6decf6313bc524d9061fd8b37f78bb11e",
     ".framework/src/pages/admin/PipelineExecutionsPage.tsx": "sha256:dabb7aee8fe7d28c8b5d9642eb2b77be76ea252ac4a2a82b313b49a7bcd27a10",
-    ".framework/src/pages/admin/PipelinesPage.tsx": "sha256:e86d4f1719a0094cd1589344d7a288798589b426ad1e50bdbc2174fae0f6a4f7",
+    ".framework/src/pages/admin/PipelinesPage.tsx": "sha256:86fcfec5aa7b99ec04e416ca532d61a82353170dbd7d9af8ffb5a03450e34ca8",
     ".framework/src/pages/admin/PromptConfigDetailPage.tsx": "sha256:8fbe66fad98dc44ba387c89fa4f9da8b35f1788ea4178bb27f70491c71aba51e",
     ".framework/src/pages/admin/PromptConfigsPage.tsx": "sha256:76373640ef37e51652a54d86318a61757b822de2240a54f7d4f88e3c84663029",
     ".framework/src/pages/admin/ProperlyDesignedPage.tsx": "sha256:e780afeafc56a759bc2890ac96defb1f6ec22d2e5d13913f9d1dbd8f288c6d6a",
@@ -740,8 +740,8 @@
     "custom/apps/answer-once/hooks/useTickets.ts": "sha256:91935723be57c41f771925bfdb8c3d4c41d8b32607e93b0d1d54056db7bb9e32",
     "custom/apps/answer-once/hooks/useWatchers.ts": "sha256:75577f3871c598001eafe3c7937f6d90fee49cf05e1d129f36ec19060fb73145",
     "custom/apps/answer-once/index.tsx": "sha256:49eb009247519ea80883f9c067462f519a9535a3c0e6e9bce686bbf86a1ca7cc",
-    "custom/apps/answer-once/manifest.json": "sha256:c44176cec32f1faf1016d660e6f5abe768940f7106c0afcafc229e51efc43eec",
-    "custom/apps/answer-once/package.json": "sha256:ec659498b0029001553450493d271139d190a63725ba8c2250422e7a09e8c9f3",
+    "custom/apps/answer-once/manifest.json": "sha256:4615953fbb51791430ce6be3ae8bc44cadd4a3c0ea27419704b6a56e76544df3",
+    "custom/apps/answer-once/package.json": "sha256:70f7b3ba73741ffe85841485bfd738c063273e491b01fceb20d679acf28ee2a3",
     "custom/apps/answer-once/pages/company/AccountPage.tsx": "sha256:b0c89a18ef5be1945ab3a2049849d5c159e25a07a0cc8f2401efc89ad719c4ed",
     "custom/apps/answer-once/pages/company/AccountsPage.tsx": "sha256:fec32b4fb21ddf63120fb69f67266c6afba43727370edb7cbf9ba1c13557ca7b",
     "custom/apps/answer-once/pages/company/CompanyDashboardPage.tsx": "sha256:e6619861cb6a078c537d8fb5a133a15760d3a16c69c9b4388c3e4b83be811b55",
@@ -826,7 +826,7 @@
     "custom/apps/answer-once/src/instructions/tasks/install.md": "sha256:3c5cbb0b5c84652eca449df436f4e79984da313777b15aba1be63ca5a0475cad",
     "custom/apps/answer-once/src/instructions/tasks/ticket-lifecycle.md": "sha256:27ebc34553c928074220091b6baf01e214370d93e6f472a648ac229f5a3210c7",
     "custom/apps/answer-once/src/types/module.ts": "sha256:d937b9bdaf70fe64723a57c9acf12bab07bd76f3af4379f64a38eca51b16d563",
-    "custom/apps/answer-once/standalone.config.json": "sha256:0e24682ede99e891dfd508a09b5d9f6d8aa89031d893405332820ede042fbae9",
+    "custom/apps/answer-once/standalone.config.json": "sha256:de201cbb6eba4347047ae0c9f3ddae65380e14bc1561a61a64191bde3965d8d5",
     "custom/apps/answer-once/utils/text.ts": "sha256:2fa9bb476bce953a232e8c93749eb6ca1e742d4b9ed13cc5fca1b6ced58ad67b",
     "custom/migrations/062_answeronce_record_permissions.sql": "sha256:9225a4722e8642d6bcb321e2d9883ad3cf644ead6f31aba1c0a72d61d1e8b8ae",
     "custom/migrations/063_answeronce_transactional_email.sql": "sha256:5d3f63e93b82c8af8acea034da4e3d302842d199940710ea0d5346ac6fa38622",
@@ -841,6 +841,7 @@
     "custom/migrations/073_status_system_fields_grants.sql": "sha256:69785fdffdf717b0b91cd226c0996279c2204c7abda36e19b8223fda4be9b28c",
     "custom/migrations/074_demo_internal_status_grants.sql": "sha256:2997e15bd4a06b1ed595a173bc27084b50a174facc3900e955f6d3c6ece46ed2",
     "custom/migrations/075_demo_journey_outcome_escalated.sql": "sha256:da94b956e4dfa80201f6d0375c0c55844d5ac39d98b275293406be9bc93fb038",
+    "custom/migrations/076_answeronce_sales_handoff_trigger_type.sql": "sha256:3d073d92444d99430d0e06a2fabe970b7677108e9405674f5520da5d4f7a02ed",
     "custom/tests/answer-once-export.test.ts": "sha256:3b3ff0cdb7f3ee9e29064f44685691dc8cbb38937db3cb2e8b418ef072fe52a6",
     "custom/tests/answer-once-journey.test.ts": "sha256:aac40be35cd71879f0fe1a3d0a8a2a4534b0de9e414cb7e9373e1a59ea271d8e",
     "custom/tests/answer-once-security.test.ts": "sha256:e1d766dd6a37062350934bbcf58575d14a0c35474cf94ffd1aa2344346c11c4f",
@@ -876,7 +877,7 @@
     "package-lock.json": "sha256:143cde4c18a4ad43a911a0c32ac0950064de41286b16b573b6e9aed1d24deb45",
     "spine.config.json": "sha256:9cd71670734264433b34e331300d5f2349010f3e4f21120d6250f70251984b93",
     "netlify.toml": "sha256:20258796efece5395bfc004d78574479be6bc2be9741cb12032b242feb0f3435",
-    ".spine-manifest.json": "sha256:f2405f03eb4b009986dbac82373e28e3fd936de57e724f60cd99caa60150fa49"
+    ".spine-manifest.json": "sha256:3e54a6843df1854806796ae18050519e2d363f7062b99cd7bc7edf3b239337af"
   },
   "migrations": {
     "framework": [
@@ -968,7 +969,8 @@
       "072_answeronce_ticket_requester_fields.sql",
       "073_status_system_fields_grants.sql",
       "074_demo_internal_status_grants.sql",
-      "075_demo_journey_outcome_escalated.sql"
+      "075_demo_journey_outcome_escalated.sql",
+      "076_answeronce_sales_handoff_trigger_type.sql"
     ]
   },
   "seed_inventory": [
