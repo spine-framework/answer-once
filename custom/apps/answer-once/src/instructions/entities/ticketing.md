@@ -2,8 +2,8 @@
 title: "Answer Once ticketing types"
 audience: developers, agents
 kind: entity
-verified_against: bc8b7a2
-verified_on: 2026-11-15
+verified_against: 16caea8e
+verified_on: 2026-12-03
 source_files:
   - custom/apps/answer-once/seed/types.json
   - custom/apps/answer-once/functions/custom_answeronce-journey.ts

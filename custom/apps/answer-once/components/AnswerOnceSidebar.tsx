@@ -1,6 +1,6 @@
 
 import * as React from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { useAppPath } from "@core/hooks/useAppPath"
 import { useAuth } from "@core/contexts/AuthContext"
 import { apiFetch } from "@core/lib/api"
@@ -47,9 +47,16 @@ import {
   Settings,
   LogOut,
 } from "lucide-react"
+import type { AOModule } from "../src/types/module"
 
-export function AnswerOnceSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+interface AnswerOnceSidebarProps extends React.ComponentProps<typeof Sidebar> {
+  /** Installed AO modules discovered by import.meta.glob in index.tsx. */
+  modules?: AOModule[]
+}
+
+export function AnswerOnceSidebar({ modules, ...props }: AnswerOnceSidebarProps) {
   const appPath = useAppPath()
+  const location = useLocation()
   const navigate = useNavigate()
   const branding = useBranding()
   const { user, logout, refreshUser } = useAuth()
@@ -129,7 +136,7 @@ export function AnswerOnceSidebar({ ...props }: React.ComponentProps<typeof Side
             <SidebarMenu>
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
+                  <SidebarMenuButton asChild isActive={location.pathname === item.url || location.pathname.startsWith(item.url + '/')}>
                     <a href={item.url}>
                       <item.icon className="h-4 w-4" />
                       <span>{item.title}</span>
@@ -140,6 +147,48 @@ export function AnswerOnceSidebar({ ...props }: React.ComponentProps<typeof Side
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {/* Module nav sections — each installed ao-* module may contribute a
+            sidebar group (e.g. Community's live channel list). */}
+        {(modules ?? [])
+          .filter((m) => m.navSection && (!m.requiresRoles || roles.some((r) => m.requiresRoles!.includes(r))))
+          .map((m) => {
+            const nav = m.navSection!
+            const Icon = nav.icon
+            if (nav.path) {
+              const url = appPath(`/${nav.path}`)
+              const active = location.pathname === url || location.pathname.startsWith(url + '/')
+              return (
+                <SidebarGroup key={m.slug}>
+                  <SidebarMenu>
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={active}
+                      >
+                        <a href={url}>
+                          <Icon className="h-4 w-4" />
+                          <span>{nav.group}</span>
+                        </a>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  </SidebarMenu>
+                </SidebarGroup>
+              )
+            }
+            const NavComponent = nav.Component!
+            return (
+              <SidebarGroup key={m.slug}>
+                <SidebarGroupLabel>
+                  <Icon className="h-4 w-4 mr-1.5 inline-block" />
+                  {nav.group}
+                </SidebarGroupLabel>
+                <SidebarGroupContent>
+                  <NavComponent />
+                </SidebarGroupContent>
+              </SidebarGroup>
+            )
+          })}
       </SidebarContent>
 
       <SidebarFooter className="p-2">

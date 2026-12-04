@@ -2,8 +2,8 @@
 title: "Does Answer Once come with a pre-loaded knowledge base"
 audience: developers, agents
 kind: qa
-verified_against: f3b5cef
-verified_on: 2026-11-23
+verified_against: 187b598a
+verified_on: 2026-12-03
 suggested_kb_tag: faq
 source_files:
   - custom/apps/answer-once/docs/install.md

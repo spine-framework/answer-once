@@ -1,8 +1,8 @@
 ---
 title: "Answer Once"
 kind: index
-verified_against: fd571fc
-verified_on: 2026-11-23
+verified_against: 16caea8e
+verified_on: 2026-12-03
 source_files:
   - custom/apps/answer-once/manifest.json
   - custom/apps/answer-once/seed/types.json
@@ -59,7 +59,7 @@ analyze → publish → reuse).
 # Framework (app-agnostic; owns .framework/, config/, scripts/, bin/)
 npm i spine-framework@latest && npx spine-framework upgrade
 
-# This app (owns custom/apps/answer-once/ and its custom/migrations/062_*–070_* files)
+# This app (owns custom/apps/answer-once/ and its custom/migrations/062_*–075_* files)
 npm i @spine-framework/answer-once@latest && npx answer-once upgrade
 ```
 
@@ -69,13 +69,13 @@ Both upgrade commands refuse to overwrite files you modified locally; pass
 ## Requirements
 
 - Node.js 22+
-- `spine-framework` `>=0.7.0-rc.1 <0.8.0` (peer dependency)
+- `spine-framework` `>=0.10.0 <0.11.0` (peer dependency)
 - A [Supabase](https://supabase.com) project; [Netlify](https://netlify.com)
   for deployment (`npm run dev:netlify` for local — CLI pinned as a devDependency)
 
 ## Status
 
-`0.4.x` — the npm install/upgrade path is the primary distribution. The public
+`0.6.x` — the npm install/upgrade path is the primary distribution. The public
 API surface is the app manifest and its runtime record types; internals may
 change between minor versions.
 

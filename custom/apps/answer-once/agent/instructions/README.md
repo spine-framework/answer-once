@@ -2,8 +2,8 @@
 title: "Answer Once — instruction book"
 audience: developers, agents
 kind: index
-verified_against: fd571fc
-verified_on: 2026-11-23
+verified_against: 16caea8e
+verified_on: 2026-12-03
 source_files:
   - custom/apps/answer-once/manifest.json
   - custom/apps/answer-once/index.tsx

@@ -1,8 +1,8 @@
 ---
 title: "Answer Once — standalone install"
 kind: task
-verified_against: fd571fc
-verified_on: 2026-11-23
+verified_against: 16caea8e
+verified_on: 2026-12-03
 source_files:
   - custom/npm/create-answer-once/index.mjs
   - custom/apps/answer-once/manifest.json
@@ -27,7 +27,7 @@ How to install the Spine Framework + Answer Once app into a virgin project direc
 npm create @spine-framework/answer-once@latest ~/my-answer-once
 ```
 
-This runs `spine-framework init` (framework-owned scaffold: `.framework/`, `config/`, `scripts/`, `bin/`, `package.json`, `package-lock.json`, `.env.example`, `netlify.toml`, neutral `spine.config.json`, frozen `.spine-manifest.json`) then `answer-once install` (app files into `custom/apps/answer-once/`, its `custom/migrations/062_*`–`070_*` app migrations, `spine.config.json` registration, the scheduled-function section in `netlify.toml`, and the `.spine/apps/answer-once.json` install record).
+This runs `spine-framework init` (framework-owned scaffold: `.framework/`, `config/`, `scripts/`, `bin/`, `package.json`, `package-lock.json`, `.env.example`, `netlify.toml`, neutral `spine.config.json`, frozen `.spine-manifest.json`) then `answer-once install` (app files into `custom/apps/answer-once/`, its `custom/migrations/062_*`–`075_*` app migrations, `spine.config.json` registration, the scheduled-function section in `netlify.toml`, and the `.spine/apps/answer-once.json` install record).
 
 The create command only scaffolds — it does not run `npm install` or touch a database.
 
@@ -79,7 +79,7 @@ npm run spine-framework -- migrate            # every shipped migration, 0 skipp
 npm run spine-framework -- seed-app answer-once --yes
 ```
 
-`seed-app` materializes **configuration**: the app registration, roles (`member`, `member_admin`, `support`, `support_admin` — `system_admin` comes from the framework), the five `ao_*` types + generated validation schemas, the `ao_source_ticket` link type, the two AI agents, the two prompt configs, and the `ao_ticket_reply_notify` trigger + pipeline. (The `transactional-email` Resend integration row is materialized by app migration `063`, not seed-app, so its insert stays idempotent across re-seeds.) It creates no tickets, threads, messages, KB articles, or CIL data.
+`seed-app` materializes **configuration**: the app registration, roles (`member`, `member_admin`, `support`, `support_admin` — `system_admin` comes from the framework), the eight `ao_*` types + generated validation schemas, the `ao_source_ticket` and `ao_article_directive` link types, the two AI agents, the two prompt configs, and the `ao_staff_reply_notify` trigger + `ao_ticket_reply_notify` pipeline. (The `transactional-email` Resend integration row is materialized by app migration `063`, not seed-app, so its insert stays idempotent across re-seeds.) It creates no tickets, threads, messages, KB articles, or CIL data.
 
 Sanity check: if `migrate` reports `0 applied, N skipped`, `.env` points at a database that already has `_spine_migrations` — check `SUPABASE_URL`.
 
@@ -95,7 +95,7 @@ Run this **before the first signup**. Beyond the generic contract it asserts:
 
 - Every migration filename on disk (or in `.spine-export-manifest.json` for exported trees) was applied
 - Each seeded type has a generated `validation_schema`
-- `apps.config.knowledge` matches the manifest envelope (account `ao_*`, platform `ao_kb_shared`)
+- `apps.config.knowledge` matches the manifest envelope (account `ao_*`, platform `ao_kb_shared` + `ao_triage_directive`)
 - No runtime records exist for any `ao_*` type (virgin product state)
 - `answer-once` is the only non-builtin app installed
 - The `openai` integration references `OPENAI_API_KEY` via env-var (never a materialized secret)
@@ -145,7 +145,7 @@ npm run spine-framework -- seed-app answer-once --reconcile-owned-types
 `spine-framework upgrade` only touches framework-owned files
 (`.framework/`, `config/`, `scripts/`, `bin/`, `package.json` framework
 deps/scripts, `netlify.toml` framework blocks). `answer-once upgrade` only
-touches `custom/apps/answer-once/`, its `custom/migrations/062_*`–`070_*` files, and its
+touches `custom/apps/answer-once/`, its `custom/migrations/062_*`–`075_*` files, and its
 own `netlify.toml`/`spine.config.json` keys. Both refuse to overwrite files you
 modified locally (`--force` accepts the overwrite), and both list new
 migrations without running them.

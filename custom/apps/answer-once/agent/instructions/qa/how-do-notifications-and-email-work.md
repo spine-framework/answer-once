@@ -2,8 +2,8 @@
 title: "How do notifications and email work"
 audience: developers, agents
 kind: qa
-verified_against: f3b5cef
-verified_on: 2026-11-23
+verified_against: 187b598a
+verified_on: 2026-12-03
 suggested_kb_tag: tutorial
 source_files:
   - custom/apps/answer-once/seed/pipelines.json

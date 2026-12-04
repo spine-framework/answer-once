@@ -2,8 +2,8 @@
 title: "What are the three publish "flavors" for a KB article"
 audience: developers, agents
 kind: qa
-verified_against: 6c7c604
-verified_on: 2026-11-22
+verified_against: 16caea8e
+verified_on: 2026-12-03
 suggested_kb_tag: faq
 source_files:
   - custom/apps/answer-once/functions/custom_answeronce-journey.ts

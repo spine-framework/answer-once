@@ -2,8 +2,8 @@
 title: "Why did I get an answer instantly instead of waiting for support"
 audience: developers, agents
 kind: qa
-verified_against: fd571fc
-verified_on: 2026-11-23
+verified_against: 16caea8e
+verified_on: 2026-12-03
 suggested_kb_tag: faq
 source_files:
   - custom/apps/answer-once/manifest.json

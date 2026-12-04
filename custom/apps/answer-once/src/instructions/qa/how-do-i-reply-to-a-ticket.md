@@ -2,8 +2,8 @@
 title: "How do I reply to a ticket"
 audience: developers, agents
 kind: qa
-verified_against: fd571fc
-verified_on: 2026-11-23
+verified_against: 16caea8e
+verified_on: 2026-12-03
 suggested_kb_tag: how-to
 source_files:
   - custom/apps/answer-once/manifest.json

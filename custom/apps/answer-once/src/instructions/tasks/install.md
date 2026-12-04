@@ -2,8 +2,8 @@
 title: "Install Answer Once"
 audience: developers, agents
 kind: task
-verified_against: f3b5cef
-verified_on: 2026-11-23
+verified_against: 187b598a
+verified_on: 2026-12-03
 source_files:
   - custom/apps/answer-once/installer/index.mjs
   - custom/apps/answer-once/docs/install.md

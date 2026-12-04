@@ -7,6 +7,7 @@ import { TooltipProvider } from '@core/components/ui/tooltip'
 import { useAuth } from '@core/contexts/AuthContext'
 import { useAppPath } from '@core/hooks/useAppPath'
 import { AnswerOnceSidebar } from './components/AnswerOnceSidebar'
+import type { AOModule } from './src/types/module'
 
 const CustomerDashboardPage = lazy(() => import('./pages/customer/CustomerDashboardPage'))
 
@@ -83,6 +84,19 @@ function RequireCompanyAdmin({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
+// Module auto-discovery — Vite resolves at build time. Any installed module
+// (custom/apps/ao-*/module.tsx, default-exporting an AOModule) contributes
+// routes and an optional sidebar nav section. Absent modules produce an
+// empty object — zero bundle impact. See src/types/module.ts and decision
+// custom/decisions/0002-ao-module-platform.md.
+const _moduleImports = import.meta.glob<{ default: AOModule }>(
+  '../ao-*/module.tsx',
+  { eager: true }
+)
+const discoveredModules: AOModule[] = Object.values(_moduleImports)
+  .map((m) => m.default)
+  .filter((m): m is AOModule => !!m?.slug)
+
 // Answer Once brand palette — scoped token overrides so the app wears brand
 // colors without touching the shared framework theme used by other apps.
 // Navy #0B1F44 (primary text), Blue #0066FF (brand accent),
@@ -122,7 +136,7 @@ export default function AnswerOnceApp() {
   return (
     <div style={AO_BRAND_VARS} className="h-svh">
     <TooltipProvider>
-      <AppShell sidebar={<AnswerOnceSidebar />} mainClassName="pt-0 px-0 pb-0">
+      <AppShell sidebar={<AnswerOnceSidebar modules={discoveredModules} />} mainClassName="pt-0 px-0 pb-0">
         <Suspense fallback={<div className="flex-1 flex items-center justify-center"><LoadingSpinner /></div>}>
           <Routes>
             <Route index element={<RoleAwareIndex />} />
@@ -152,6 +166,13 @@ export default function AnswerOnceApp() {
             <Route path="company/team/new" element={<RequireCompanyAdmin><CompanyNewMemberPage /></RequireCompanyAdmin>} />
             <Route path="company/team/:id" element={<RequireCompany><CompanyMemberPage /></RequireCompany>} />
             <Route path="company/reporting" element={<RequireCompany><CompanyReportingPage /></RequireCompany>} />
+
+            {/* Module-contributed routes — installed ao-* packages only */}
+            {discoveredModules.flatMap((m) =>
+              m.routes.map((r) => (
+                <Route key={`${m.slug}:${r.path}`} path={r.path} element={r.element} />
+              ))
+            )}
 
             <Route path="*" element={<RoleAwareIndex />} />
           </Routes>

@@ -1121,6 +1121,19 @@
           "update"
         ]
       },
+      "system_fields": {
+        "status": {
+          "member": [
+            "write"
+          ],
+          "member_admin": [
+            "write"
+          ],
+          "system_admin": [
+            "write"
+          ]
+        }
+      },
       "functionality": null
     }
   },
@@ -1713,6 +1726,19 @@
           "update"
         ]
       },
+      "system_fields": {
+        "status": {
+          "member": [
+            "write"
+          ],
+          "member_admin": [
+            "write"
+          ],
+          "system_admin": [
+            "write"
+          ]
+        }
+      },
       "functionality": {
         "kb": {
           "vector_fields": [
@@ -1840,6 +1866,19 @@
           "read",
           "update"
         ]
+      },
+      "system_fields": {
+        "status": {
+          "member": [
+            "write"
+          ],
+          "member_admin": [
+            "write"
+          ],
+          "system_admin": [
+            "write"
+          ]
+        }
       },
       "functionality": {
         "thread": {
@@ -2404,6 +2443,19 @@
           "read",
           "update"
         ]
+      },
+      "system_fields": {
+        "status": {
+          "member": [
+            "write"
+          ],
+          "member_admin": [
+            "write"
+          ],
+          "system_admin": [
+            "write"
+          ]
+        }
       },
       "functionality": {
         "kb": {
@@ -3141,6 +3193,19 @@
         "support": [
           "read"
         ]
+      },
+      "system_fields": {
+        "status": {
+          "member": [
+            "write"
+          ],
+          "member_admin": [
+            "write"
+          ],
+          "system_admin": [
+            "write"
+          ]
+        }
       },
       "functionality": {
         "kb": {
